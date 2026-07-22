@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="AI Research System — AI 硬件产业研究平台">
+  <title>AIRS · AI 产业研究系统</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23101d1a'/%3E%3Cpath d='M13 44h8V31h-8v13Zm15 0h8V20h-8v24Zm15 0h8V11h-8v33Z' fill='%23c7f36b'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></div>
+        <div><strong>AIRS</strong><small>AI RESEARCH SYSTEM</small></div>
+      </div>
+
+      <nav class="primary-nav" aria-label="主导航">
+        <button class="nav-item active" data-view="overview">
+          <svg viewBox="0 0 24 24"><path d="M4 13h6V4H4v9Zm0 7h6v-4H4v4Zm10 0h6v-9h-6v9Zm0-16v4h6V4h-6Z"/></svg>
+          <span>总览</span>
+        </button>
+        <button class="nav-item" data-view="daily">
+          <svg viewBox="0 0 24 24"><path d="M6 2v2H3v18h18V4h-3V2h-2v2H8V2H6Zm13 8H5V6h14v4Zm-2 4v2H7v-2h10Zm-4 4v2H7v-2h6Z"/></svg>
+          <span>每日作战室</span>
+        </button>
+        <button class="nav-item" data-view="database">
+          <svg viewBox="0 0 24 24"><path d="M12 2C7 2 3 3.8 3 6v12c0 2.2 4 4 9 4s9-1.8 9-4V6c0-2.2-4-4-9-4Zm0 2c4.4 0 7 1.5 7 2s-2.6 2-7 2-7-1.5-7-2 2.6-2 7-2Zm0 16c-4.4 0-7-1.5-7-2v-2.2c1.7 1 4.2 1.7 7 1.7s5.3-.7 7-1.7V18c0 .5-2.6 2-7 2Zm0-4.5c-4.4 0-7-1.5-7-2v-2.2c1.7 1 4.2 1.7 7 1.7s5.3-.7 7-1.7v2.2c0 .5-2.6 2-7 2Z"/></svg>
+          <span>产业数据库</span>
+        </button>
+        <button class="nav-item" data-view="reports">
+          <svg viewBox="0 0 24 24"><path d="M5 2h11l5 5v15H5V2Zm2 2v16h12V8h-4V4H7Zm2 7h8v2H9v-2Zm0 4h8v2H9v-2Zm0-8h4v2H9V7Z"/></svg>
+          <span>研究报告</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-section">
+        <p>研究覆盖</p>
+        <div class="coverage-list">
+          <button data-segment="国产GPU"><i class="dot gpu"></i>国产 GPU</button>
+          <button data-segment="AI服务器"><i class="dot server"></i>AI 服务器</button>
+          <button data-segment="交换机"><i class="dot network"></i>高速互联</button>
+          <button data-segment="HBM"><i class="dot memory"></i>HBM / 存储</button>
+          <button data-segment="半导体设备"><i class="dot semi"></i>半导体设备</button>
+        </div>
+      </div>
+
+      <div class="system-card">
+        <div><span class="status-light"></span>研究系统在线</div>
+        <small>本地数据库 · 自动留痕</small>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="mobile-brand">AIRS</div>
+        <div class="breadcrumb"><span>AI Infrastructure</span><i>/</i><strong id="current-view-label">产业总览</strong></div>
+        <div class="topbar-actions">
+          <label class="search-box">
+            <svg viewBox="0 0 24 24"><path d="m21 19.6-5.2-5.2a7.5 7.5 0 1 0-1.4 1.4l5.2 5.2 1.4-1.4ZM4 10a6 6 0 1 1 12 0 6 6 0 0 1-12 0Z"/></svg>
+            <input id="global-search" type="search" placeholder="搜索公司、订单、事件…">
+            <kbd>⌘ K</kbd>
+          </label>
+          <div class="data-date"><span>DATA AS OF</span><strong id="as-of-date">—</strong></div>
+          <button class="btn btn-primary" id="open-entry"><span>＋</span>录入情报</button>
+        </div>
+      </header>
+
+      <div class="content-wrap">
+        <section class="view active" id="view-overview">
+          <div class="page-heading">
+            <div><p class="eyebrow">COMMAND CENTER / 产业总览</p><h1>AI 基础设施研究驾驶舱</h1><p>从事实、证据与时间序列出发，判断产业趋势是否发生变化。</p></div>
+            <div class="logic-pill" id="logic-pill"><i></i><span>正在读取研究结论…</span></div>
+          </div>
+
+          <div class="kpi-grid" id="kpi-grid">
+            <article class="kpi-card skeleton"></article><article class="kpi-card skeleton"></article><article class="kpi-card skeleton"></article><article class="kpi-card skeleton"></article>
+          </div>
+
+          <section class="panel index-panel">
+            <div class="panel-head">
+              <div><span class="panel-kicker">SECTOR PULSE</span><h2>产业景气度</h2></div>
+              <div class="legend"><span><i class="legend-up"></i>景气上行</span><span><i class="legend-flat"></i>维持</span><span><i class="legend-down"></i>景气下行</span></div>
+            </div>
+            <div class="index-grid" id="index-grid"></div>
+          </section>
+
+          <div class="dashboard-grid main-grid">
+            <section class="panel trend-panel">
+              <div class="panel-head">
+                <div><span class="panel-kicker">14-DAY MOMENTUM</span><h2>景气度趋势</h2></div>
+                <select id="trend-segment" class="select-quiet" aria-label="选择产业指数"></select>
+              </div>
+              <div class="trend-summary"><strong id="trend-current">—</strong><span id="trend-delta">—</span><small>当前景气度</small></div>
+              <div id="trend-chart" class="chart-wrap"></div>
+            </section>
+
+            <section class="panel risk-panel">
+              <div class="panel-head"><div><span class="panel-kicker">RISK RADAR</span><h2>风险雷达</h2></div><span class="live-tag">LIVE</span></div>
+              <div class="risk-list" id="risk-list"></div>
+            </section>
+          </div>
+
+          <div class="dashboard-grid feed-grid">
+            <section class="panel signal-panel">
+              <div class="panel-head">
+                <div><span class="panel-kicker">EVIDENCE STREAM</span><h2>关键信号流</h2></div>
+                <button class="text-btn" data-go="database">查看全部 →</button>
+              </div>
+              <div id="signal-feed" class="signal-feed"></div>
+            </section>
+            <section class="panel upcoming-panel">
+              <div class="panel-head"><div><span class="panel-kicker">NEXT 24–72H</span><h2>未来事件</h2></div></div>
+              <div id="upcoming-list" class="upcoming-list"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="view-daily">
+          <div class="page-heading compact-heading">
+            <div><p class="eyebrow">DAILY BRIEF / 固定研究框架</p><h1>AI 产业链作战室</h1><p>只保留改变中长期产业判断的有效信息。</p></div>
+            <div class="date-actions"><input type="date" id="report-date"><button id="refresh-report" class="btn btn-secondary">生成日报</button></div>
+          </div>
+          <div id="daily-report" class="daily-report"></div>
+        </section>
+
+        <section class="view" id="view-database">
+          <div class="page-heading compact-heading">
+            <div><p class="eyebrow">KNOWLEDGE BASE / 长期积累</p><h1>产业数据库</h1><p>每一条判断都回到原始来源，每一次变化都保留时间线。</p></div>
+            <button class="btn btn-primary" data-open-entry>＋ 新增记录</button>
+          </div>
+          <div class="database-tabs" role="tablist">
+            <button class="active" data-table="events">情报事件</button>
+            <button data-table="capex">CapEx</button>
+            <button data-table="gpu-orders">GPU 订单</button>
+            <button data-table="compute-projects">国产算力</button>
+            <button data-table="companies">公司库</button>
+          </div>
+          <section class="panel database-panel">
+            <div class="database-toolbar">
+              <div><strong id="table-title">情报事件</strong><span id="table-count">0 条记录</span></div>
+              <div class="filter-row">
+                <select id="category-filter" class="select-quiet"><option value="">全部产业</option><option>CapEx</option><option>国产算力</option><option>GPU</option><option>AI服务器</option><option>高速互联</option><option>HBM/存储</option><option>半导体设备</option><option>政策</option></select>
+                <input id="table-search" type="search" placeholder="筛选当前数据库">
+              </div>
+            </div>
+            <div class="table-scroll"><table id="data-table"><thead></thead><tbody></tbody></table></div>
+            <div id="table-empty" class="empty-state hidden"></div>
+          </section>
+        </section>
+
+        <section class="view" id="view-reports">
+          <div class="page-heading compact-heading">
+            <div><p class="eyebrow">RESEARCH ARCHIVE / 研究沉淀</p><h1>日报 · 周报 · 月报</h1><p>将离散事件压缩成可复盘的产业判断。</p></div>
+            <div class="report-actions"><button class="btn btn-secondary" data-generate="weekly">生成本周周报</button><button class="btn btn-primary" data-generate="monthly">生成本月月报</button></div>
+          </div>
+          <div class="reports-layout">
+            <aside class="report-index panel"><div class="report-filter"><button class="active" data-report-filter="">全部</button><button data-report-filter="daily">日报</button><button data-report-filter="weekly">周报</button><button data-report-filter="monthly">月报</button></div><div id="report-list"></div></aside>
+            <section class="panel report-reader" id="report-reader"><div class="empty-state"><div class="empty-icon">R</div><strong>选择一份研究报告</strong><p>日报、周报与月报会在这里展开。</p></div></section>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="entry-modal" aria-hidden="true">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="entry-title">
+      <header class="modal-head"><div><span class="panel-kicker">RESEARCH INPUT</span><h2 id="entry-title">录入研究情报</h2></div><button class="icon-btn" data-close-modal aria-label="关闭">×</button></header>
+      <form id="entry-form">
+        <label class="full"><span>记录类型</span><select id="entry-type" name="entry_type"><option value="event">研究事件</option><option value="capex">CapEx 记录</option><option value="gpu-orders">GPU 订单</option><option value="compute-projects">国产算力项目</option><option value="risks">风险事件</option><option value="upcoming">未来事件</option></select></label>
+        <div id="dynamic-fields" class="form-grid"></div>
+        <div class="form-note" id="form-note"><strong>证据纪律</strong><span>未经官方确认的信息必须勾选“传闻”，系统会自动降低其评分权重。</span></div>
+        <footer class="modal-actions"><button type="button" class="btn btn-ghost" data-close-modal>取消</button><button type="submit" class="btn btn-primary" id="submit-entry">保存并更新模型</button></footer>
+      </form>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="company-modal" aria-hidden="true"><section class="modal company-modal"><header class="modal-head"><div><span class="panel-kicker">COMPANY DOSSIER</span><h2 id="company-modal-title">公司档案</h2></div><button class="icon-btn" data-close-company>×</button></header><div id="company-detail"></div></section></div>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</body>
+</html>
